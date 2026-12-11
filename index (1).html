@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tower Bridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBEA; --surface:#FFFFFF; --pill:#FFF2B8; --pill-strong:#FFE680;
+  --banner1:#F9CB2F; --banner2:#F3A60A; --accent:#F3A60A; --accent-ink:#FFFFFF;
+  --ink:#000000; --ink-soft:#5C4A12; --line:#F6DC7A; --ex:#9A5B00;
+  --ok:#2E7D32; --ok-bg:#E3F4E1; --bad:#B3261E; --bad-bg:#FBE3E0;
+  --b2:#F3A60A; --c1:#B86E00; --phr:#7A4FB0; --mark:#FFE15A;
+  --chev:rgba(255,255,255,.28);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17130A; --surface:#221C0F; --pill:#3A2F14; --pill-strong:#57461A;
+    --banner1:#E0AE14; --banner2:#C9860A; --accent:#F9C30D; --accent-ink:#1A1405;
+    --ink:#FFF7DD; --ink-soft:#E6D29A; --line:#4D3F17; --ex:#F9C30D;
+    --ok:#8FD694; --ok-bg:#1F3320; --bad:#FF9A8F; --bad-bg:#3A1F1C;
+    --b2:#F9C30D; --c1:#FFB04A; --phr:#C9A6FF; --mark:#7A6410;
+    --chev:rgba(255,255,255,.14);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17130A; --surface:#221C0F; --pill:#3A2F14; --pill-strong:#57461A;
+  --banner1:#E0AE14; --banner2:#C9860A; --accent:#F9C30D; --accent-ink:#1A1405;
+  --ink:#FFF7DD; --ink-soft:#E6D29A; --line:#4D3F17; --ex:#F9C30D;
+  --ok:#8FD694; --ok-bg:#1F3320; --bad:#FF9A8F; --bad-bg:#3A1F1C;
+  --b2:#F9C30D; --c1:#FFB04A; --phr:#C9A6FF; --mark:#7A6410;
+  --chev:rgba(255,255,255,.14);
+  color-scheme:dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope","Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 56px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--pill);border-radius:14px;padding:8px 16px;margin:14px 0 10px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#F06A5A}.dots i:nth-child(2){background:#E9B949}.dots i:nth-child(3){background:#57C26B}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;margin-left:10px}
+.logo span{color:var(--accent)}
+.themebtn{border:0;background:transparent;cursor:pointer;padding:6px;border-radius:8px;display:grid;place-items:center}
+
+.banner{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,var(--banner1),var(--banner2));padding:22px 22px 20px;text-align:center}
+.banner::before,.banner::after{content:"";position:absolute;top:0;bottom:0;width:180px;
+  background:
+   linear-gradient(135deg,transparent 46%,var(--chev) 46% 54%,transparent 54%) 0 0/60px 50%,
+   linear-gradient(45deg,transparent 46%,var(--chev) 46% 54%,transparent 54%) 0 100%/60px 50%;
+  background-repeat:repeat-x;opacity:.9}
+.banner::before{left:0}
+.banner::after{right:0;transform:scaleX(-1)}
+.banner h1{position:relative;margin:0;font-size:clamp(24px,4vw,34px);font-weight:700;color:#000}
+.banner p{position:relative;margin:4px 0 0;color:#2B2000;font-size:15px}
+
+.card{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:20px 22px;margin-top:16px}
+.instr{font-weight:700;margin:0 0 6px}
+.muted{color:var(--ink-soft)}
+.small{font-size:14px}
+
+/* toolbar */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.btn{border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:9px 18px;font-weight:700}
+.btn.ghost{background:var(--pill);color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink-soft);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:26px;height:0;border-bottom-width:3px}
+
+/* reading */
+.reading h2{text-align:center;font-size:22px;margin:4px 0 10px}
+.reading p{margin:0 0 12px}
+.v{cursor:help;text-decoration:none;border-bottom:3px solid var(--b2);padding-bottom:0}
+.v.c1{border-bottom:3px solid var(--b2)}
+.v.phr{border-bottom:3px double var(--phr)}
+.v:hover,.v.open{background:var(--pill)}
+.say{border:0;background:transparent;cursor:pointer;padding:0 2px;margin:0 1px;vertical-align:1px;line-height:1;color:var(--ink-soft);border-radius:6px}
+.say svg{width:15px;height:15px;display:block}
+.say:hover{color:var(--accent)}
+.w.hl,.v.hl{background:var(--mark);border-radius:3px;box-shadow:0 0 0 1px var(--mark)}
+body.marking .reading,body.marking .opts{cursor:text}
+body.marking .w:hover{background:var(--pill)}
+
+.gap{display:inline-flex;align-items:center;gap:6px;min-width:110px;border:2px dashed var(--accent);border-radius:999px;padding:1px 10px;margin:2px 2px;background:var(--surface);cursor:pointer;vertical-align:baseline;font-size:15.5px;line-height:1.4;text-align:left}
+.gap .n{font-weight:800}
+.gap.filled{border-style:solid;background:var(--pill)}
+.gap.active{box-shadow:0 0 0 3px var(--accent)}
+.gap.over{background:var(--pill-strong)}
+.gap .l{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:inline-grid;place-items:center;font-weight:800;font-size:13px}
+.gap.ok{border-color:var(--ok);background:var(--ok-bg)}
+.gap.bad{border-color:var(--bad);background:var(--bad-bg)}
+.gap .fix{font-weight:700;color:var(--ok);margin-left:4px}
+
+/* options */
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;align-items:flex-start;gap:10px;border:2px solid transparent;background:var(--pill);border-radius:18px;padding:8px 14px 8px 8px;cursor:grab;user-select:none;-webkit-user-select:none}
+.opt .l{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800}
+.opt .t{padding-top:3px}
+.opt.sel{border-color:var(--ink)}
+.opt:hover{border-color:var(--accent)}
+.opt.dragging{opacity:.5}
+body.marking .opt{cursor:text}
+body.locked .opt{cursor:default}
+
+/* grid */
+.grid{border-collapse:collapse;margin-top:10px;font-size:15px}
+.grid th,.grid td{border:1.5px solid var(--line);width:36px;height:32px;text-align:center;padding:0}
+.grid th{background:var(--pill)}
+.grid td button{width:100%;height:100%;border:0;background:transparent;cursor:pointer}
+.grid td.on button::after{content:"✕";font-weight:800}
+.grid td.ok{background:var(--ok-bg)}
+.grid td.bad{background:var(--bad-bg)}
+.grid td.right{box-shadow:inset 0 0 0 3px var(--ok)}
+.gridwrap{overflow-x:auto}
+
+/* results */
+.score{font-size:40px;font-weight:800;line-height:1}
+.res-row{border-top:1.5px solid var(--line);padding:12px 0}
+.res-row:first-of-type{border-top:0}
+.res-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.expl{margin-top:8px;background:var(--pill);border-radius:14px;padding:10px 14px;font-size:15.5px}
+.expl q{font-style:italic}
+.expl p{margin:4px 0}
+.src{font-size:13px;color:var(--ink-soft)}
+.hidden{display:none!important}
+
+/* popover */
+.pop{position:absolute;z-index:50;width:min(380px,calc(100vw - 24px));background:var(--surface);border:2px solid var(--accent);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px 12px;font-size:15px;line-height:1.45}
+.pop h3{margin:0;font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pop .ipa{color:var(--ink-soft);font-weight:500;font-size:15px}
+.lvl{font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;background:var(--b2);color:#000}
+.lvl.c1{background:var(--c1);color:#fff}
+.lvl.phr{background:var(--phr);color:#fff}
+.pop .sec{margin-top:8px}
+.pop .sec b{display:block;font-size:13px;color:var(--ink-soft);font-weight:700}
+.pop .ua{font-weight:700}
+.pop .ex{font-style:italic}
+.pop .x{position:absolute;top:6px;right:8px;border:0;background:transparent;cursor:pointer;font-size:20px;line-height:1;padding:4px}
+.pop .bigsay{border:0;background:var(--pill);border-radius:999px;padding:3px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700}
+.pop .bigsay svg{width:14px;height:14px}
+@media (max-width:640px){
+  body{font-size:16px}
+  .card{padding:16px}
+  .pop{position:fixed;left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto;max-height:70vh;overflow:auto}
+  .banner::before,.banner::after{width:80px}
+}
+footer{margin-top:28px;color:var(--ink-soft);font-size:13.5px}
+footer a{color:inherit}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="dots"><i></i><i></i><i></i><span class="logo">znohub<span>.</span></span></div>
+    <button class="themebtn" id="themeBtn" aria-label="Змінити тему"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+  </div>
+  <header class="banner">
+    <h1>Reading · Tower Bridge</h1>
+    <p>Завдання 17–22</p>
+  </header>
+
+  <section class="card">
+    <p class="instr">Read the text below. Choose from (A–H) the one which best fits each space (17–22). There are two choices you do not need to use.</p>
+    <p class="muted small" id="hint">Перетягни частину речення в пропуск або натисни на варіант, а потім на пропуск. Натисни на заповнений пропуск, щоб його очистити. Наведи на підкреслене слово, щоб побачити пояснення, а 🔊 — щоб почути вимову.</p>
+    <div class="tools">
+      <button class="btn ghost" id="markBtn" aria-pressed="false">🖍 Маркер</button>
+      <button class="btn ghost" id="clearMarks">Стерти позначки</button>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="border-bottom:3px solid var(--b2)"></i>важливе слово</span>
+      <span><i class="sw" style="border-bottom:3px double var(--phr)"></i>стала фраза</span>
+      <span><i style="background:var(--mark);padding:0 6px;border-radius:3px">abc</i>твої позначки</span>
+    </div>
+  </section>
+
+  <section class="card reading" id="reading">
+    <h2>Tower Bridge</h2>
+    <p>Tower Bridge is one of London’s most famous <span class="v" data-k="landmark">landmarks</span> – but how much do you know about this <span class="v c1" data-k="architectural">architectural</span> oddity?</p>
+    <p>In 1876, the City of London Corporation <span class="v phr" data-k="holdcomp">held a competition</span> for the design of a new bridge to help Londoners travel between the two sides of the Thames. Over 50 designs were <span class="v" data-k="submit">submitted</span> but none was <span class="v" data-k="approve">approved</span> until 1884. Then they finally picked the design by architect Sir Horace Jones, <button class="gap" data-g="17"></button>.</p>
+    <p>When Tower Bridge first opened, it used to be <span class="v" data-k="power">powered</span> by coal burning <span class="v" data-k="steam">steam</span> engines, but these were replaced by a <span class="v" data-k="combination">combination</span> of electricity and oil in the 1970s.</p>
+    <p>The two high level walkways were designed <button class="gap" data-g="18"></button> when it was open. The walkways weren’t really used that much and were closed in 1910, <button class="gap" data-g="19"></button>.</p>
+    <p>Tower Bridge once opened… with a bus on it. In 1952, bus 78 was making its regular trip across the bridge <button class="gap" data-g="20"></button>. It <span class="v phr" data-k="turnout">turned out</span> Tower Bridge was doing what it’s <span class="v phr" data-k="knownfor">best-known for</span> – starting to open, but with the bus on it. The driver had to <span class="v phr" data-k="foot">put his foot to the floor</span>, and make the bus <span class="v c1" data-k="leap">leap</span> over the opening gap. He <span class="v phr" data-k="makeit">made it</span> to the other side without injuring anybody, <button class="gap" data-g="21"></button>.</p>
+    <p>In 1951, Frank Miller flew a plane through Tower Bridge <button class="gap" data-g="22"></button>. Interestingly, in 1912, another Frank flew his biplane through the bridge, but his reason wasn’t as <span class="v" data-k="amusing">amusing</span> as it was a serious emergency.</p>
+  </section>
+
+  <section class="card">
+    <p class="instr">Choices A–H</p>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section class="card">
+    <p class="instr">Бланк відповідей</p>
+    <p class="muted small" style="margin:0">Можна позначати й тут: бланк і пропуски в тексті пов’язані.</p>
+    <div class="gridwrap"><table class="grid" id="grid"></table></div>
+    <div class="tools">
+      <button class="btn" id="checkBtn">Перевірити</button>
+      <button class="btn ghost" id="resetBtn">Почати знову</button>
+      <span class="muted small" id="checkNote" role="status"></span>
+    </div>
+  </section>
+
+  <section class="card hidden" id="results" aria-live="polite">
+    <div class="res-head"><div class="score" id="score"></div><button class="btn ghost" id="showAns">Показати правильні відповіді</button></div>
+    <div id="resList" style="margin-top:8px"></div>
+  </section>
+
+  <footer>
+    <p>🔊 Вимову озвучує синтезатор мовлення вашого браузера (британська англійська, якщо вона є на пристрої).</p>
+  </footer>
+</div>
+
+<div class="pop hidden" id="pop" role="dialog" aria-modal="false"></div>
+
+<script>
+const OPTS={
+ A:'because his 13-year-old son <span class="v" data-k="challenge">challenged</span> him to',
+ B:'so that pedestrians would still be able to use the bridge',
+ C:'that it still <span class="v phr" data-k="functionas">functions as</span> a <span class="v" data-k="vital">vital</span> crossing of the Thames',
+ D:'when the driver noticed something odd happening ahead',
+ E:'who <span class="v" data-k="shape">shaped</span> some of the most iconic buildings in Victorian London',
+ F:'but the glass walkways allow for some interesting views of London',
+ G:'but now you can visit them <span class="v phr" data-k="aspartof">as part of</span> an <span class="v" data-k="excursion">excursion</span>',
+ H:'so he was given the next <span class="v phr" data-k="dayoff">day off</span> for his bravery and <span class="v phr" data-k="quickthinking">quick thinking</span>'
+};
+const KEY={17:'E',18:'B',19:'G',20:'D',21:'H',22:'A'};
+const EXPL={
+ 17:{ua:'Зрештою вони зупинили свій вибір на проєкті архітектора сера Гораса Джонса, який створив деякі з найвідоміших будівель вікторіанського Лондона.',why:'Пропуск стоїть після імені архітектора й коми, тому потрібна частина, яка описує цю людину. Варіант E починається з <b>who</b> і підходить і граматично, і за змістом.'},
+ 18:{ua:'Дві естакади для пішоходів було спроєктовано так, щоби пішоходи могли користуватися мостом…',why:'Після <b>were designed</b> треба пояснити мету: навіщо зробили естакади. Мету передає <b>so that</b> (варіант B): пішоходи могли переходити, навіть коли міст піднятий.'},
+ 19:{ua:'…але зараз їх можна відвідати в рамках екскурсії.',why:'Речення розповідає, що естакади закрили в 1910 році, тож далі потрібна інформація про те, що з ними тепер. Це варіант G: <b>but now</b> протиставляє минуле й теперішнє, а <b>them</b> = the walkways. Варіант F — пастка: він теж починається з <i>but</i>, але не пов’язаний із закриттям естакад.'},
+ 20:{ua:'…коли водій помітив, що попереду відбувається щось дивне.',why:'Пропуск описує, що сталося під час поїздки автобуса. Наступне речення (<b>It turned out…</b>) якраз пояснює, що саме «дивне» побачив водій: міст почав розводитися. Тому D.'},
+ 21:{ua:'…тож за свою хоробрість і кмітливість отримав вихідний наступного дня.',why:'Пропуск подає наслідок: водій безпечно перевіз пасажирів, <b>so</b> (тож) його нагородили вихідним. Слова <b>bravery and quick thinking</b> відповідають тому, як він діяв. Тому H.'},
+ 22:{ua:'…оскільки його 13-річний син кинув йому виклик.',why:'Пропуск пояснює причину польоту (<b>because</b>). Наступне речення каже, що в іншого Френка причина була «не така кумедна», тобто причина Френка Міллера була незвичайна й кумедна. Тому A.'}
+};
+const V={
+ landmark:{h:'landmark',pos:'noun',ipa:'/ˈlændmɑːk/',lvl:'B2',def:'a building or a place that is very important because of its history, and that should be preserved',ua:'визначна пам’ятка (історична будівля чи місце)',syn:['monument'],col:['a famous / prominent / distinctive landmark','landmark building','landmark status','designate something a landmark'],ex:'The building has been designated a historical landmark by the Commission.'},
+ architectural:{h:'architectural',pos:'adjective',ipa:'/ˌɑːkɪˈtektʃərəl/',lvl:'C1',def:'relating to architecture and buildings',ua:'архітектурний',syn:[],col:['architectural design','architectural features','architectural decoration','architectural conservation'],ex:'architectural features'},
+ submit:{h:'submit',pos:'verb',ipa:'/səbˈmɪt/',lvl:'B2',def:'to present a document, proposal, etc. to somebody in authority so that they can study or consider it',ua:'подавати (на розгляд)',syn:['present'],col:['submit an application / a claim / a proposal','formally submit','submit something to somebody','submit something for (approval)'],ex:'Completed projects must be submitted by 10 March.'},
+ approve:{h:'approve',pos:'verb',ipa:'/əˈpruːv/',lvl:'B2',def:'to officially agree to a plan, request, etc.',ua:'схвалювати, затверджувати',syn:['agree','accept','consent'],opp:'disapprove',col:['formally / officially approve','unanimously approve the plan','approve of somebody/something (= вважати добрим)'],ex:'The committee unanimously approved the plan.'},
+ power:{h:'power',pos:'verb',ipa:'/ˈpaʊə(r)/',lvl:'B2',def:'to supply a machine or vehicle with the energy that makes it work',ua:'живити енергією, приводити в рух',syn:['supply'],col:['be powered by something','powered by a jet engine'],ex:'The aircraft is powered by a jet engine.'},
+ steam:{h:'steam',pos:'noun',ipa:'/stiːm/',lvl:'B2',def:'the power that is produced from steam under pressure, used to operate engines, machines, etc.',ua:'пара; парова енергія',syn:[],col:['steam engine','steam power','steam locomotive','the age of steam','generate / produce steam'],ex:'the introduction of steam in the 18th century'},
+ combination:{h:'combination',pos:'noun',ipa:'/ˌkɒmbɪˈneɪʃn/',lvl:'B2',def:'two or more things joined or mixed together to form a single unit',ua:'поєднання, комбінація',syn:[],col:['a combination of something','an ideal / perfect / right combination','in combination (with)'],ex:'The tragedy was due to a combination of factors.'},
+ amusing:{h:'amusing',pos:'adjective',ipa:'/əˈmjuːzɪŋ/',lvl:'B2',def:'funny and giving pleasure',ua:'кумедний, забавний',syn:['funny','humorous','entertaining','comic','hilarious','witty'],col:['find something amusing','extremely / very amusing','not remotely amusing','an amusing story / game / incident'],ex:'She writes very amusing letters.'},
+ leap:{h:'leap',pos:'verb',ipa:'/liːp/',lvl:'C1',def:'to jump high or a long way',ua:'стрибати, перестрибувати',syn:['jump'],col:['leap over / across / into something','leap to your feet','look before you leap (прислів’я)'],ex:'We leaped over the stream.'},
+ challenge:{h:'challenge',pos:'verb',ipa:'/ˈtʃælɪndʒ/',lvl:'B2',def:'to invite somebody to enter a competition, fight, etc.; to suggest strongly that somebody should do something (especially when you think that they might be unwilling to do it)',ua:'кидати виклик; підбивати когось щось зробити',syn:[],col:['challenge somebody to do something','challenge somebody to a game / a duel','challenge for something'],ex:'Mike challenged me to a game of chess.'},
+ vital:{h:'vital',pos:'adjective',ipa:'/ˈvaɪtl/',lvl:'B2',def:'necessary or essential in order for something to succeed or exist',ua:'життєво важливий, дуже потрібний',syn:['essential','crucial','critical','decisive','indispensable'],col:['vital for / to something','play a vital role','particularly / really vital'],ex:'The police play a vital role in our society.'},
+ shape:{h:'shape',pos:'verb',ipa:'/ʃeɪp/',lvl:'B2',def:'to have an important influence on the way that somebody/something develops',ua:'формувати, визначати (вигляд, розвиток)',syn:['influence'],col:['help (to) shape something','shape the future','be a force in shaping something','shape something into something'],ex:'You are helping to shape the future of this country.'},
+ excursion:{h:'excursion',pos:'noun',ipa:'/ɪkˈskɜːʃn/',lvl:'B2',def:'a short journey made for pleasure, especially one that has been organized for a group of people',ua:'екскурсія, коротка поїздка',syn:['trip','tour','outing','day out','journey','expedition'],col:['go on / make an excursion','take somebody on an excursion','an excursion to (a place)','a short / brief excursion'],ex:'They’ve gone on an excursion to York.'},
+ holdcomp:{h:'hold a competition',pos:'стала фраза',lvl:'phr',say:'hold a competition',def:'hold something — to have a meeting, competition, conversation, etc.',ua:'проводити конкурс',syn:[],col:['hold a meeting / talks / a conversation','a design competition','win / lose a competition','the competition takes place'],ex:'Each month she holds a meeting with her entire staff.'},
+ turnout:{h:'turn out',pos:'phrasal verb',lvl:'phr',say:'turn out',def:'to be discovered to be; to prove to be',ua:'виявитися',syn:['prove to be'],col:['it turned out (that)…','turn out to be something'],ex:'It turned out that she was a friend of my sister.'},
+ knownfor:{h:'be (best) known for something',pos:'стала фраза',lvl:'phr',say:'best known for',def:'to be famous for a particular thing or quality (be known for something)',ua:'бути (найбільше) відомим чимось',syn:['be famous for'],col:['be best known for','be widely known as','be known as something'],ex:'She is best known for her work on the human brain.'},
+ foot:{h:'put his foot to the floor',pos:'вираз',lvl:'phr',say:'put his foot to the floor',def:'Тут: різко натиснути на педаль газу. Близькі вирази: «put your foot down» (British English, to drive faster) і «floor the accelerator» (to press the accelerator pedal of a car hard).',ua:'дати газу, різко натиснути на газ',syn:['put your foot down','floor the accelerator'],col:['put your foot down (BrE) = їхати швидше','floor the accelerator'],ex:'She put her foot down and roared past them.'},
+ makeit:{h:'make it',pos:'idiom',lvl:'phr',say:'make it',def:'to succeed in reaching a place in time, especially when this is difficult',ua:'встигнути, змогти дістатися (попри труднощі)',syn:[],col:['make it to (a place)','make it through something','won’t be able to make it (= не зможу прийти)'],ex:'The flight leaves in twenty minutes—we’ll never make it.'},
+ functionas:{h:'function as something',pos:'phrasal verb',lvl:'phr',say:'function as',def:'to perform the action or the job of the thing or person mentioned',ua:'слугувати, виконувати роль (чогось)',syn:['operate (для function)'],col:['function as a bed / an artist','function effectively / smoothly / normally','fully functioning'],ex:'The sofa also functions as a bed.'},
+ aspartof:{h:'as part of something',pos:'стала фраза',lvl:'phr',say:'as part of',def:'part of something — an element or member of something; a person or thing that helps to make up a whole',ua:'у рамках чогось, як частина чогось',syn:[],col:['work as part of a team','as part of a tour / an excursion','form part of something'],ex:'You need to be able to work as part of a team.'},
+ dayoff:{h:'day off',pos:'noun',ipa:'/ˌdeɪ ˈɒf/',lvl:'phr',say:'day off',def:'a day on which you do not have to work',ua:'вихідний (день)',syn:[],col:['my only day off','on your day off','have / take a day off','the next day off'],ex:'Most weeks, Sunday is my only day off.'},
+ quickthinking:{h:'quick thinking',pos:'стала фраза',lvl:'phr',say:'quick thinking',def:'thinking — the process of thinking about something; quick thinking = швидке рішення в складній ситуації',ua:'кмітливість, швидка реакція',syn:[],col:['do some quick thinking','creative / clear / serious thinking'],ex:'I had to do some quick thinking.'}
+};
+const SAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('tb26-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('tb26-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* touch hint */
+if(matchMedia('(hover:none),(pointer:coarse)').matches){$('#hint').innerHTML='Натисни на варіант, а потім на пропуск. Натисни на заповнений пропуск, щоб його очистити. Натисни на підкреслене слово, щоб побачити пояснення, а 🔊 — щоб почути вимову.'}
+/* theme */
+(function(){const t=store.get('theme',null);if(t)document.documentElement.dataset.theme=t;
+ $('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store.set('theme',n)}})();
+
+/* speech */
+let voice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();voice=vs.find(v=>v.lang==='en-GB')||vs.find(v=>/^en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(text){
+ if(!('speechSynthesis' in window)){alert('Ваш браузер не підтримує озвучування.');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';if(voice)u.voice=voice;u.rate=.9;speechSynthesis.speak(u);
+}
+
+/* build options */
+const LET='ABCDEFGH';
+const optBox=$('#opts');
+LET.split('').forEach(L=>{
+ const d=document.createElement('div');d.className='opt';d.draggable=true;d.dataset.l=L;d.tabIndex=0;d.setAttribute('role','button');
+ d.innerHTML=`<span class="l">${L}</span><span class="t">${OPTS[L]}</span>`;
+ optBox.appendChild(d);
+});
+
+/* add speaker buttons after vocab spans */
+$$('.v').forEach(v=>{
+ const b=document.createElement('button');b.className='say';b.type='button';b.innerHTML=SAY;
+ b.setAttribute('aria-label','Прослухати: '+v.textContent);b.dataset.text=v.textContent;
+ const wrap=document.createElement('span');wrap.style.whiteSpace=v.textContent.length>14?'normal':'nowrap';
+ v.before(wrap);wrap.appendChild(v);wrap.appendChild(b);
+ v.tabIndex=0;v.setAttribute('role','button');
+});
+
+/* tokenize words for marker */
+function tokenize(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+  const p=n.parentElement; if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+  if(p.closest('.gap,.say,.l,h2,.v'))return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT}});
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{const frag=document.createDocumentFragment();
+  n.nodeValue.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return}
+   const s=document.createElement('span');s.className='w';s.textContent=part;frag.appendChild(s)});
+  n.replaceWith(frag)});
+}
+tokenize($('#reading'));$$('.opt .t').forEach(tokenize);
+$$('#reading .w, #reading .v, .opt .w, .opt .v').forEach((el,i)=>el.dataset.id=i);
+
+/* marker */
+let marking=false;let marks=new Set(store.get('marks',[]));
+function applyMarks(){$$('[data-id]').forEach(el=>el.classList.toggle('hl',marks.has(el.dataset.id)))}
+applyMarks();
+$('#markBtn').onclick=()=>{marking=!marking;document.body.classList.toggle('marking',marking);$('#markBtn').setAttribute('aria-pressed',marking);$$('.opt').forEach(o=>o.draggable=!marking&&!locked);hidePop()};
+$('#clearMarks').onclick=()=>{marks.clear();store.set('marks',[]);applyMarks()};
+let painting=null;
+document.addEventListener('pointerdown',e=>{if(!marking)return;const el=e.target.closest('[data-id]');if(!el)return;e.preventDefault();painting=!marks.has(el.dataset.id);toggleMark(el,painting)});
+document.addEventListener('pointerover',e=>{if(painting===null)return;const el=e.target.closest('[data-id]');if(el)toggleMark(el,painting)});
+document.addEventListener('pointerup',()=>{if(painting!==null){painting=null;store.set('marks',[...marks])}});
+function toggleMark(el,on){on?marks.add(el.dataset.id):marks.delete(el.dataset.id);el.classList.toggle('hl',on)}
+
+/* popover */
+const pop=$('#pop');let pinned=null,hoverT=null,curV=null;
+function popHTML(k,shown){
+ const d=V[k];const lv=d.lvl==='phr'?'<span class="lvl phr">стала фраза</span>':'';
+ const say=d.say||d.h;
+ return `<button class="x" aria-label="Закрити">×</button>
+ <h3>${d.h}${d.ipa?` <span class="ipa">${d.ipa}</span>`:''} ${lv}</h3>
+ <div class="muted small">${d.pos}${shown&&shown.toLowerCase()!==d.h.toLowerCase()?` · у тексті: <i>${shown}</i>`:''}</div>
+ <div class="sec" style="display:flex;gap:6px;flex-wrap:wrap"><button class="bigsay" data-text="${say}">${SAY} ${say}</button>${shown&&shown!==say?`<button class="bigsay" data-text="${shown}">${SAY} ${shown}</button>`:''}</div>
+ <div class="sec"><b>Значення</b><span class="ua">${d.ua}</span><br><span class="muted">${d.def}</span></div>
+ ${d.syn&&d.syn.length?`<div class="sec"><b>Синоніми</b>${d.syn.join(', ')}${d.opp?` · <span class="muted">антонім: ${d.opp}</span>`:''}</div>`:(d.opp?`<div class="sec"><b>Антонім</b>${d.opp}</div>`:'')}
+ <div class="sec"><b>Колокації</b>${d.col.join(' · ')}</div>
+ <div class="sec"><b>Приклад</b><span class="ex">${d.ex}</span></div>
+`;
+}
+function showPop(v,pin){
+ const k=v.dataset.k;if(!V[k])return;
+ if(curV)curV.classList.remove('open');curV=v;v.classList.add('open');
+ pop.innerHTML=popHTML(k,v.textContent);pop.classList.remove('hidden');
+ if(innerWidth>640){const r=v.getBoundingClientRect();const pw=pop.offsetWidth;let left=r.left+scrollX;left=Math.min(left,scrollX+innerWidth-pw-12);left=Math.max(left,scrollX+12);
+  let top=r.bottom+scrollY+8;if(r.bottom+pop.offsetHeight+16>innerHeight&&r.top>pop.offsetHeight+16)top=r.top+scrollY-pop.offsetHeight-8;
+  pop.style.left=left+'px';pop.style.top=top+'px'}
+ pinned=pin?v:null;
+}
+function hidePop(){pop.classList.add('hidden');if(curV)curV.classList.remove('open');curV=null;pinned=null}
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+document.addEventListener('mouseover',e=>{if(!fine||marking||pinned)return;const v=e.target.closest('.v');
+ if(v){clearTimeout(hoverT);hoverT=setTimeout(()=>showPop(v,false),120)}
+ else if(!e.target.closest('#pop')){clearTimeout(hoverT);hoverT=setTimeout(()=>{if(!pinned)hidePop()},200)}});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('.say,.bigsay');if(s){e.stopPropagation();e.preventDefault();speak(s.dataset.text);return}
+ if(e.target.closest('#pop .x')){hidePop();return}
+ if(marking)return;
+ const v=e.target.closest('.v');
+ if(v){e.stopPropagation();if(pinned===v)hidePop();else showPop(v,true);return}
+ if(!e.target.closest('#pop'))hidePop();
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('v')){e.preventDefault();showPop(e.target,true)}});
+addEventListener('scroll',()=>{if(!pinned&&fine)hidePop()},{passive:true});
+
+/* answers state */
+let ans=store.get('ans',{});let locked=false;let selOpt=null;let activeGap=null;
+const plain=L=>OPTS[L].replace(/<[^>]+>/g,'');
+function renderGaps(){
+ $$('.gap').forEach(g=>{const n=g.dataset.g;const L=ans[n];
+  g.classList.toggle('filled',!!L);
+  g.innerHTML=L?`<span class="n">(${n})</span><span class="l">${L}</span><span>${plain(L)}</span>`:`<span class="n">(${n})</span><span>_______</span>`;
+  g.setAttribute('aria-label',L?`Пропуск ${n}: варіант ${L}. Натисни, щоб очистити`:`Пропуск ${n}, порожній`);
+ });
+ $$('#grid td').forEach(td=>td.classList.toggle('on',ans[td.dataset.g]===td.dataset.l));
+ store.set('ans',ans);
+}
+function setAns(n,L){if(locked)return;if(L)ans[n]=L;else delete ans[n];renderGaps();$('#checkNote').textContent=''}
+
+/* grid */
+const grid=$('#grid');
+grid.innerHTML='<tr><th></th>'+LET.split('').map(L=>`<th scope="col">${L}</th>`).join('')+'</tr>'+
+ Object.keys(KEY).map(n=>`<tr><th scope="row">${n}</th>`+LET.split('').map(L=>`<td data-g="${n}" data-l="${L}"><button aria-label="${n} — ${L}"></button></td>`).join('')+'</tr>').join('');
+grid.addEventListener('click',e=>{const td=e.target.closest('td');if(!td||locked)return;const n=td.dataset.g,L=td.dataset.l;setAns(n,ans[n]===L?null:L)});
+
+/* select / tap flow */
+function clearSel(){$$('.opt').forEach(o=>o.classList.remove('sel'));selOpt=null;$$('.gap').forEach(g=>g.classList.remove('active'));activeGap=null}
+optBox.addEventListener('click',e=>{if(marking||locked)return;if(e.target.closest('.v,.say'))return;const o=e.target.closest('.opt');if(!o)return;
+ if(activeGap){setAns(activeGap,o.dataset.l);clearSel();return}
+ const was=o.classList.contains('sel');clearSel();if(!was){o.classList.add('sel');selOpt=o.dataset.l}});
+optBox.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('opt')){e.preventDefault();e.target.click()}});
+$$('.gap').forEach(g=>{
+ g.addEventListener('click',e=>{if(marking||locked)return;e.preventDefault();const n=g.dataset.g;
+  if(selOpt){setAns(n,selOpt);clearSel();return}
+  if(ans[n]){setAns(n,null);return}
+  const was=g.classList.contains('active');clearSel();if(!was){g.classList.add('active');activeGap=n}});
+ g.addEventListener('dragover',e=>{if(locked)return;e.preventDefault();g.classList.add('over')});
+ g.addEventListener('dragleave',()=>g.classList.remove('over'));
+ g.addEventListener('drop',e=>{e.preventDefault();g.classList.remove('over');const L=e.dataTransfer.getData('text/plain');if(LET.includes(L)&&L.length===1)setAns(g.dataset.g,L)});
+});
+optBox.addEventListener('dragstart',e=>{const o=e.target.closest('.opt');if(!o||marking||locked){e.preventDefault();return}hidePop();e.dataTransfer.setData('text/plain',o.dataset.l);e.dataTransfer.effectAllowed='copy';o.classList.add('dragging')});
+optBox.addEventListener('dragend',e=>{const o=e.target.closest('.opt');if(o)o.classList.remove('dragging')});
+
+/* check */
+$('#checkBtn').onclick=()=>{
+ const missing=Object.keys(KEY).filter(n=>!ans[n]);
+ if(missing.length&&!$('#checkBtn').dataset.confirm){$('#checkNote').textContent=`Не заповнено: ${missing.join(', ')}. Натисни «Перевірити» ще раз, щоб перевірити як є.`;$('#checkBtn').dataset.confirm='1';return}
+ delete $('#checkBtn').dataset.confirm;
+ locked=true;document.body.classList.add('locked');$('#checkBtn').disabled=true;$('#checkNote').textContent='';$$('.opt').forEach(o=>o.draggable=false);clearSel();
+ let score=0;
+ Object.keys(KEY).forEach(n=>{const g=$(`.gap[data-g="${n}"]`);const ok=ans[n]===KEY[n];if(ok)score++;g.classList.add(ok?'ok':'bad');
+  $$(`#grid td[data-g="${n}"]`).forEach(td=>{if(td.dataset.l===ans[n])td.classList.add(ok?'ok':'bad')})});
+ $('#score').textContent=`${score} / 6`;
+ $('#resList').innerHTML=Object.keys(KEY).map(n=>{const a=ans[n],k=KEY[n],ok=a===k,e=EXPL[n];
+  return `<div class="res-row"><div class="res-head"><b>${n}</b><span class="badge ${ok?'ok':'bad'}">${ok?'✓ правильно':'✗ '+(a?'твоя відповідь: '+a:'без відповіді')}</span>
+  <span class="ans-k hidden">правильна відповідь: <b>${k}</b> — ${plain(k)}</span>
+  <button class="btn ghost small exb" data-n="${n}" style="padding:5px 12px">Пояснення</button></div>
+  <div class="expl hidden" id="ex${n}"><p><b>${k}</b> — <i>${plain(k)}</i></p><p><q>${e.ua}</q></p><p>${e.why}</p></div></div>`}).join('')+
+  `<div class="res-row"><p class="small muted" style="margin:0">Зайві варіанти: <b>C</b> — <i>${plain('C')}</i>; <b>F</b> — <i>${plain('F')}</i>.</p></div>`;
+ $('#results').classList.remove('hidden');$('#results').scrollIntoView({behavior:'smooth',block:'start'});
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.exb');if(b){const ex=$('#ex'+b.dataset.n);ex.classList.toggle('hidden');b.textContent=ex.classList.contains('hidden')?'Пояснення':'Сховати пояснення';
+  $$('.ans-k').forEach(x=>x.classList.remove('hidden'));showRight()}
+});
+function showRight(){Object.keys(KEY).forEach(n=>{const g=$(`.gap[data-g="${n}"]`);if(ans[n]!==KEY[n]&&!g.querySelector('.fix')){const s=document.createElement('span');s.className='fix';s.textContent='→ '+KEY[n];g.appendChild(s)}
+  $(`#grid td[data-g="${n}"][data-l="${KEY[n]}"]`).classList.add('right')})}
+$('#showAns').onclick=()=>{$$('.ans-k').forEach(x=>x.classList.remove('hidden'));showRight()};
+$('#resetBtn').onclick=()=>{ans={};locked=false;$('#checkBtn').disabled=false;$$('.gap .fix').forEach(f=>f.remove());document.body.classList.remove('locked');$$('.gap').forEach(g=>g.classList.remove('ok','bad'));$$('#grid td').forEach(td=>td.classList.remove('ok','bad','right'));$$('.opt').forEach(o=>o.draggable=!marking);$('#results').classList.add('hidden');$('#checkNote').textContent='';renderGaps()};
+renderGaps();
+</script>
+</body>
+</html>
